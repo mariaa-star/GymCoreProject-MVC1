@@ -1,4 +1,4 @@
-﻿namespace GymCoreProject.Models
+﻿namespace GymManagment.DAL.Models
 {
     public class Plan
     {

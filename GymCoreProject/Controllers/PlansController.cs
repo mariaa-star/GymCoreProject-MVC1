@@ -1,23 +1,29 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using GymCoreProject.DbContexts;
+using GymManagment.DAL.Repository.Interface;
 using Microsoft.EntityFrameworkCore;
-namespace GymCoreProject.Controllers
+using GymManagment.DAL.Repository.Class;
+namespace GymManagment.DAL.Controllers
 {
     public class PlansController : Controller
     {
-        private readonly GymDbContext dbContext;
-        public PlansController()
+        //private readonly GymDbContext dbContext = new GymDbContext();
+        //public PlansController()
+        //{
+        //    dbContext = new GymDbContext();
+        //}
+        private readonly IPlanRepository planRepository;
+        public PlansController(IPlanRepository repository)
         {
-            dbContext = new GymDbContext();
+            planRepository = repository;
         }
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(CancellationToken ct)
         {
-            var plans =await dbContext.Plans.ToListAsync();
+            var plans =await planRepository.GetAllPlansAsync(ct: ct);
             return View(plans);
         }
-        public async Task<IActionResult> Details(int id)
+        public async Task<IActionResult> Details(int id , CancellationToken ct)
         {
-            var plan = await dbContext.Plans.FindAsync(id);
+            var plan = await planRepository.GetPlanByIdAsync(id , ct: ct);
             if (plan == null)
             {
                 return RedirectToAction(nameof(Index));

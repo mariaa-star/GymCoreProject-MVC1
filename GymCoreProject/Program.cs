@@ -1,3 +1,8 @@
+using GymManagment.DAL.DbContexts;
+using GymManagment.DAL.Repository.Class;
+using GymManagment.DAL.Repository.Interface;
+using Microsoft.EntityFrameworkCore;
+
 namespace GymCoreProject
 {
     public class Program
@@ -8,6 +13,13 @@ namespace GymCoreProject
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            builder.Services.AddScoped<IPlanRepository,PlanRepository>();
+
+            builder.Services.AddDbContext<GymDbContext>(optioms =>
+            {
+                optioms.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
 
             var app = builder.Build();
 

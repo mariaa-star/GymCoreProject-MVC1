@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using GymCoreProject.Models;
+using GymManagment.DAL.Models;
 using Microsoft.EntityFrameworkCore;
-namespace GymCoreProject.Configurations
+namespace GymManagment.DAL.Configurations
 {
     public class PlanConfiguration : IEntityTypeConfiguration<Plan>
     {

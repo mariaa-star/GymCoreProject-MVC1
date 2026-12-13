@@ -1,5 +1,5 @@
 using System.Diagnostics;
-using GymCoreProject.Models;
+using GymManagment.DAL.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GymCoreProject.Controllers
